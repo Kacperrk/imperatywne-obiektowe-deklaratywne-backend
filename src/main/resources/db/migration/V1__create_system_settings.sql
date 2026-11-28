@@ -24,14 +24,13 @@ CREATE TABLE system_settings
     CONSTRAINT system_settings_borrowing_block_days_check
         CHECK (borrowing_block_days_after_overdue BETWEEN 0 AND 30),
     CONSTRAINT system_settings_overdue_fine_per_day_check
-        CHECK (overdue_fine_per_day >= 0),
+        CHECK (overdue_fine_per_day BETWEEN 0 AND 100),
     CONSTRAINT system_settings_lost_after_overdue_days_check
-        CHECK (lost_after_overdue_days >= 1),
+        CHECK (lost_after_overdue_days BETWEEN 1 AND 365),
     CONSTRAINT system_settings_replacement_fee_check
         CHECK (default_replacement_fee >= 0),
     CONSTRAINT system_settings_reminder_days_check
-        CHECK (reminder_days_before_due >= 0)
+        CHECK (reminder_days_before_due BETWEEN 0 AND 30)
 );
 
-INSERT INTO system_settings DEFAULT
-VALUES;
+INSERT INTO system_settings DEFAULT VALUES;

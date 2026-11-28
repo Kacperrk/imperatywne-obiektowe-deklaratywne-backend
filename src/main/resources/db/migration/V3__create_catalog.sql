@@ -13,18 +13,18 @@ CREATE TABLE book
     cover_path varchar(255),
 
     created_at timestamptz NOT NULL DEFAULT now(),
-    created_by bigint REFERENCES app_user (id),
     version integer NOT NULL DEFAULT 0,
 
     CONSTRAINT book_isbn_13_check
-        CHECK (isbn_13 ~ '^[0-9]{13}$'
-) ,
+        CHECK (isbn_13 ~ '^[0-9]{13}$'),
     CONSTRAINT book_publication_year_check
         CHECK (publication_year BETWEEN 1000 AND 2100),
     CONSTRAINT book_genre_check
         CHECK (genre IN ('FANTASY', 'SCIENCE_FICTION', 'HORROR', 'MYSTERY', 'THRILLER',
                          'ROMANCE', 'NONFICTION', 'KIDS', 'YOUNG_ADULT', 'CLASSIC'))
 );
+
+CREATE SEQUENCE inventory_number_seq MAXVALUE 99999999;
 
 CREATE TABLE book_copy
 (
@@ -33,6 +33,7 @@ CREATE TABLE book_copy
     book_id bigint NOT NULL REFERENCES book (id),
     inventory_number varchar(8) NOT NULL UNIQUE,
     status varchar(20) NOT NULL DEFAULT 'AVAILABLE',
+    status_changed_at timestamptz NOT NULL DEFAULT now(),
 
     condition_notes text,
     replacement_price numeric(8, 2),
@@ -41,8 +42,7 @@ CREATE TABLE book_copy
     version integer NOT NULL DEFAULT 0,
 
     CONSTRAINT book_copy_inventory_number_check
-        CHECK (inventory_number ~ '^[0-9]{8}$'
-) ,
+        CHECK (inventory_number ~ '^[0-9]{8}$'),
     CONSTRAINT book_copy_status_check
         CHECK (status IN ('AVAILABLE', 'RESERVED', 'LOANED', 'DAMAGED', 'LOST', 'WITHDRAWN')),
     CONSTRAINT book_copy_replacement_price_check
