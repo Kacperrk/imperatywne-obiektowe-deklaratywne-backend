@@ -33,4 +33,5 @@ CREATE TABLE system_settings
         CHECK (reminder_days_before_due BETWEEN 0 AND 30)
 );
 
-INSERT INTO system_settings DEFAULT VALUES;
+INSERT INTO system_settings DEFAULT
+VALUES;

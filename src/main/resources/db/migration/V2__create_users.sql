@@ -35,9 +35,9 @@ CREATE TABLE app_user
         CHECK (status IN ('ACTIVE', 'DISABLED', 'ANONYMIZED')),
     CONSTRAINT app_user_has_role_check
         CHECK (status = 'ANONYMIZED'
-               OR reader_role_number IS NOT NULL
-               OR librarian_role_number IS NOT NULL
-               OR admin_role_number IS NOT NULL),
+            OR reader_role_number IS NOT NULL
+            OR librarian_role_number IS NOT NULL
+            OR admin_role_number IS NOT NULL),
     CONSTRAINT app_user_reader_role_number_format_check
         CHECK (reader_role_number ~ '^R-[0-9]{7}$'),
     CONSTRAINT app_user_librarian_role_number_format_check
@@ -49,7 +49,7 @@ CREATE TABLE app_user
     -- Staff work only through the system, so they must be able to log in.
     CONSTRAINT app_user_staff_requires_password_check
         CHECK ((librarian_role_number IS NULL AND admin_role_number IS NULL)
-               OR password_hash IS NOT NULL),
+            OR password_hash IS NOT NULL),
     CONSTRAINT app_user_email_verified_requires_email_check
         CHECK (NOT email_verified OR email IS NOT NULL),
     CONSTRAINT app_user_reminders_require_email_check
@@ -58,14 +58,14 @@ CREATE TABLE app_user
         CHECK (NOT must_change_password OR password_hash IS NOT NULL),
     CONSTRAINT app_user_personal_data_check
         CHECK (status = 'ANONYMIZED'
-               OR (first_name IS NOT NULL AND last_name IS NOT NULL AND birth_date IS NOT NULL)),
+            OR (first_name IS NOT NULL AND last_name IS NOT NULL AND birth_date IS NOT NULL)),
     CONSTRAINT app_user_anonymized_is_empty_check
         CHECK (status <> 'ANONYMIZED'
-               OR (first_name IS NULL AND last_name IS NULL AND birth_date IS NULL
-                   AND email IS NULL AND password_hash IS NULL
-                   AND reader_role_number IS NULL
-                   AND librarian_role_number IS NULL
-                   AND admin_role_number IS NULL)),
+            OR (first_name IS NULL AND last_name IS NULL AND birth_date IS NULL
+                AND email IS NULL AND password_hash IS NULL
+                AND reader_role_number IS NULL
+                AND librarian_role_number IS NULL
+                AND admin_role_number IS NULL)),
     CONSTRAINT app_user_failed_login_count_check
         CHECK (failed_login_count >= 0)
 );
