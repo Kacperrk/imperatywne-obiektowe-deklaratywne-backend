@@ -32,7 +32,7 @@ CREATE TABLE system_settings
     CONSTRAINT system_settings_replacement_fee_check
         CHECK (default_replacement_fee >= 0),
     CONSTRAINT system_settings_reminder_days_check
-        CHECK (reminder_days_before_due BETWEEN 0 AND 30)
+        CHECK (reminder_days_before_due BETWEEN 1 AND 30)
 );
 
 INSERT INTO system_settings DEFAULT

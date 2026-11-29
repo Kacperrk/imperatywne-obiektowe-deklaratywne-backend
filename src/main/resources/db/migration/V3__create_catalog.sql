@@ -46,5 +46,5 @@ CREATE TABLE book_copy
     CONSTRAINT book_copy_status_check
         CHECK (status IN ('AVAILABLE', 'RESERVED', 'LOANED', 'DAMAGED', 'LOST', 'WITHDRAWN')),
     CONSTRAINT book_copy_replacement_price_check
-        CHECK (replacement_price >= 0)
+        CHECK (replacement_price > 0)
 );
