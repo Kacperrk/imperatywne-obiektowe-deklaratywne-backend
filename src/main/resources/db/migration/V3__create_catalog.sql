@@ -19,6 +19,10 @@ CREATE TABLE book
         CHECK (isbn_13 ~ '^[0-9]{13}$'),
     CONSTRAINT book_publication_year_check
         CHECK (publication_year BETWEEN 1000 AND 2100),
+    -- Only a bare edition ID (OL...M): the cover URL is derived from it,
+    -- and the Covers API rejects work IDs (OL...W) and the "/books/" key prefix.
+    CONSTRAINT book_open_library_id_check
+        CHECK (open_library_id ~ '^OL[0-9]+M$'),
     CONSTRAINT book_genre_check
         CHECK (genre IN ('FANTASY', 'SCIENCE_FICTION', 'HORROR', 'MYSTERY', 'THRILLER',
                          'ROMANCE', 'NONFICTION', 'KIDS', 'YOUNG_ADULT', 'CLASSIC'))
