@@ -1,6 +1,6 @@
-CREATE SEQUENCE reader_role_number_seq MAXVALUE 9999999;
-CREATE SEQUENCE librarian_role_number_seq MAXVALUE 9999999;
-CREATE SEQUENCE admin_role_number_seq MAXVALUE 9999999;
+CREATE SEQUENCE reader_role_number_seq;
+CREATE SEQUENCE librarian_role_number_seq;
+CREATE SEQUENCE admin_role_number_seq;
 
 CREATE TABLE app_user
 (

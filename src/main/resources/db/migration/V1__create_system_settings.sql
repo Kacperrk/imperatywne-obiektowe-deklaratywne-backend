@@ -13,6 +13,8 @@ CREATE TABLE system_settings
 
     reminder_days_before_due integer NOT NULL DEFAULT 3,
 
+    version integer NOT NULL DEFAULT 0,
+
     CONSTRAINT system_settings_single_row_check
         CHECK (id = 1),
     CONSTRAINT system_settings_loan_period_days_check

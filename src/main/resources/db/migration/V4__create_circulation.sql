@@ -9,6 +9,8 @@ CREATE TABLE reservation
     created_at timestamptz NOT NULL DEFAULT now(),
     expires_at timestamptz NOT NULL,
 
+    version integer NOT NULL DEFAULT 0,
+
     CONSTRAINT reservation_status_check
         CHECK (status IN ('ACTIVE', 'FULFILLED', 'CANCELLED', 'EXPIRED')),
     CONSTRAINT reservation_expires_after_created_check
@@ -38,6 +40,8 @@ CREATE TABLE loan
     issued_by bigint NOT NULL REFERENCES app_user (id),
     -- NULL for a closed loan means the system closed it (automatic LOST).
     closed_by bigint REFERENCES app_user (id),
+
+    version integer NOT NULL DEFAULT 0,
 
     -- A loan created from a reservation must belong to the same reader and copy.
     -- Not checked when reservation_id is NULL (loan taken straight from the shelf).
@@ -83,6 +87,8 @@ CREATE TABLE fine
     paid_at timestamptz,
     payment_method varchar(20),
     collected_by bigint REFERENCES app_user (id),
+
+    version integer NOT NULL DEFAULT 0,
 
     CONSTRAINT fine_loan_type_uq UNIQUE (loan_id, type),
     CONSTRAINT fine_type_check

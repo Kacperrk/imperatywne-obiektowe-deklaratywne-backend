@@ -24,7 +24,7 @@ CREATE TABLE book
                          'ROMANCE', 'NONFICTION', 'KIDS', 'YOUNG_ADULT', 'CLASSIC'))
 );
 
-CREATE SEQUENCE inventory_number_seq MAXVALUE 99999999;
+CREATE SEQUENCE inventory_number_seq;
 
 CREATE TABLE book_copy
 (
