@@ -1,5 +1,6 @@
 CREATE TABLE system_settings
 (
+    -- Singleton: one global configuration, so the only allowed row is id = 1.
     id integer PRIMARY KEY DEFAULT 1,
 
     loan_period_days integer NOT NULL DEFAULT 30,
