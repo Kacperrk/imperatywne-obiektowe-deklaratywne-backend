@@ -18,7 +18,8 @@ Spring Boot backend for a library management system, built with a layered MVC ar
 | Build             | Maven                                      |
 | Database          | PostgreSQL 18                              |
 | API documentation | OpenAPI, Swagger UI                        |
-| Null-safety       | JSpecify, NullAway                         |
+| Null-safety       | JSpecify, NullAway (Error Prone)           |
+| Boilerplate       | Lombok                                     |
 | Testing           | JUnit 6, Testcontainers                    |
 | Code quality      | Spotless (Google Java Format), PMD         |
 | Tooling           | Docker Compose, Task, direnv and Nix flake |
@@ -30,8 +31,11 @@ Spring Boot backend for a library management system, built with a layered MVC ar
 
 **Required**
 
-- **[JDK 25](https://adoptium.net/temurin/releases/?version=25)**: compiles and runs the application. Check with `java -version`.
-- **[Docker](https://docs.docker.com/get-started/get-docker/)**: runs PostgreSQL through Docker Compose, and the containers started by the tests (Testcontainers). Use Docker Desktop on macOS and Windows, or Docker Engine with the Compose plugin on Linux. Check with `docker compose version`.
+- **[JDK 25](https://adoptium.net/temurin/releases/?version=25)**: compiles and runs the application. Check with
+  `java -version`.
+- **[Docker](https://docs.docker.com/get-started/get-docker/)**: runs PostgreSQL through Docker Compose, and the
+  containers started by the tests (Testcontainers). Use Docker Desktop on macOS and Windows, or Docker Engine with the
+  Compose plugin on Linux. Check with `docker compose version`.
 
 Maven is not required: the Maven Wrapper downloads the pinned version when needed.
 
@@ -39,11 +43,18 @@ Maven is not required: the Maven Wrapper downloads the pinned version when neede
 
 None of these is needed to build or run the project; they only make daily work shorter.
 
-- **[Task](https://taskfile.dev/installation/)**: a task runner. `Taskfile.yaml` defines short commands such as `task run` and `task verify`, picks the right Maven Wrapper script for your system and loads `.env` for every command. Check with `task --version`.
-- **[Nix](https://nixos.org/download/)** (Linux, macOS, WSL2): a package manager. `flake.nix` defines a dev shell with JDK 25 and Task, so you don't install tools by hand, and loads environment variables from `.env`. Run `nix develop` to open it (flakes must be enabled). Docker is not part of the shell and must be installed on the host.
-- **[direnv](https://direnv.net/docs/installation.html)** (Linux, macOS, WSL2): loads environment variables when you enter a directory. The bundled `.envrc` loads `.env` and activates the Nix dev shell, so run `direnv allow` once after cloning. Set up its shell hook as described in the installation guide.
+- **[Task](https://taskfile.dev/installation/)**: a task runner. `Taskfile.yaml` defines short commands such as
+  `task run` and `task verify`, picks the right Maven Wrapper script for your system and loads `.env` for every command.
+  Check with `task --version`.
+- **[Nix](https://nixos.org/download/)** (Linux, macOS, WSL2): a package manager. `flake.nix` defines a dev shell with
+  JDK 25 and Task, so you don't install tools by hand, and loads environment variables from `.env`. Run `nix develop` to
+  open it (flakes must be enabled). Docker is not part of the shell and must be installed on the host.
+- **[direnv](https://direnv.net/docs/installation.html)** (Linux, macOS, WSL2): loads environment variables when you
+  enter a directory. The bundled `.envrc` loads `.env` and activates the Nix dev shell, so run `direnv allow` once after
+  cloning. Set up its shell hook as described in the installation guide.
 
-On Windows use PowerShell, or WSL2 with the Linux steps. Line endings are normalized by `.gitattributes`, so the wrapper script works from WSL and Git Bash.
+On Windows use PowerShell, or WSL2 with the Linux steps. Line endings are normalized by `.gitattributes`, so the wrapper
+script works from WSL and Git Bash.
 
 ### Run it
 
