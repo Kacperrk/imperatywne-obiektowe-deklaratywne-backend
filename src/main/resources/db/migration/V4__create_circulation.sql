@@ -37,9 +37,9 @@ CREATE TABLE loan
     return_condition varchar(20),
     reminder_sent_at timestamptz,
 
-    issued_by bigint NOT NULL REFERENCES app_user (id),
+    issued_by_id bigint NOT NULL REFERENCES app_user (id),
     -- NULL for a closed loan means the system closed it (automatic LOST).
-    closed_by bigint REFERENCES app_user (id),
+    closed_by_id bigint REFERENCES app_user (id),
 
     version integer NOT NULL DEFAULT 0,
 
@@ -57,14 +57,14 @@ CREATE TABLE loan
     CONSTRAINT loan_closed_after_loaned_check
         CHECK (closed_at >= loaned_at),
     CONSTRAINT loan_active_has_no_closer_check
-        CHECK (status <> 'ACTIVE' OR closed_by IS NULL),
+        CHECK (status <> 'ACTIVE' OR closed_by_id IS NULL),
     CONSTRAINT loan_returned_has_closer_check
-        CHECK (status <> 'RETURNED' OR closed_by IS NOT NULL),
+        CHECK (status <> 'RETURNED' OR closed_by_id IS NOT NULL),
     -- Staff must not serve their own reader account.
     CONSTRAINT loan_not_issued_to_self_check
-        CHECK (issued_by <> reader_id),
+        CHECK (issued_by_id <> reader_id),
     CONSTRAINT loan_not_closed_by_reader_check
-        CHECK (closed_by <> reader_id),
+        CHECK (closed_by_id <> reader_id),
     CONSTRAINT loan_return_condition_check
         CHECK (return_condition IN ('OK', 'DAMAGED')),
     CONSTRAINT loan_return_condition_matches_status_check
@@ -86,7 +86,7 @@ CREATE TABLE fine
     created_at timestamptz NOT NULL DEFAULT now(),
     paid_at timestamptz,
     payment_method varchar(20),
-    collected_by bigint REFERENCES app_user (id),
+    collected_by_id bigint REFERENCES app_user (id),
 
     version integer NOT NULL DEFAULT 0,
 
@@ -107,7 +107,7 @@ CREATE TABLE fine
         CHECK ((status = 'PAID') = (paid_at IS NOT NULL)
             AND (status = 'PAID') = (payment_method IS NOT NULL)),
     CONSTRAINT fine_collector_matches_payment_method_check
-        CHECK ((payment_method IS NOT DISTINCT FROM 'AT_DESK') = (collected_by IS NOT NULL)),
+        CHECK ((payment_method IS NOT DISTINCT FROM 'AT_DESK') = (collected_by_id IS NOT NULL)),
     CONSTRAINT fine_paid_after_created_check
         CHECK (paid_at >= created_at)
 );
