@@ -63,8 +63,13 @@ tasks:
       - '{{.MVNW}} clean'
 
   # === Code quality ===
+  compile:
+    desc: Compile main and test code (Error Prone, NullAway, no tests run)
+    cmds:
+      - '{{.MVNW}} clean test-compile'
+
   verify:
-    desc: Full build - tests, Spotless check, PMD
+    desc: Full build (tests, Spotless check, PMD)
     deps: [require-docker]
     cmds:
       - '{{.MVNW}} clean verify'

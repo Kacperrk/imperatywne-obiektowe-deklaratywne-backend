@@ -125,6 +125,7 @@ Spring Boot automatically starts the PostgreSQL container using Docker Compose.
 |---------------------|---------------------------------------|--------------------------------|
 | `task run`          | Run the application                   | `./mvnw spring-boot:run`       |
 | `task test`         | Run the tests                         | `./mvnw test`                  |
+| `task compile`      | Compile main and test code            | `./mvnw clean test-compile`    |
 | `task verify`       | Tests, Spotless check, PMD            | `./mvnw clean verify`          |
 | `task format`       | Format the code with Spotless         | `./mvnw spotless:apply`        |
 | `task clean`        | Remove generated build files          | `./mvnw clean`                 |
