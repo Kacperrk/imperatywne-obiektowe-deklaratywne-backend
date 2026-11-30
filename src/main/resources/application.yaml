@@ -13,8 +13,8 @@ spring:
 
   jpa:
     hibernate:
-      # Flyway owns the schema. Hibernate must not create or modify it.
-      ddl-auto: none
+      # Flyway owns the schema; Hibernate only checks that entity mappings match it.
+      ddl-auto: validate
     # Prevent lazy-loading outside explicit transactions.
     open-in-view: false
     properties:
