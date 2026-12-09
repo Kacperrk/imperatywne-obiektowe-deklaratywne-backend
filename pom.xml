@@ -197,8 +197,7 @@
                 <version>${maven-pmd.version}</version>
                 <configuration>
                     <rulesets>
-                        <ruleset>/category/java/bestpractices.xml</ruleset>
-                        <ruleset>/category/java/design.xml</ruleset>
+                        <ruleset>${project.basedir}/pmd-ruleset.xml</ruleset>
                     </rulesets>
                     <failOnViolation>false</failOnViolation>
                 </configuration>

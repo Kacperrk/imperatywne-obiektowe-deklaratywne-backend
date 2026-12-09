@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="library-mvc"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        Standard best practices and design rules, without false positives caused by JPA and Spring.
+    </description>
+
+    <rule ref="category/java/bestpractices.xml"/>
+
+    <rule ref="category/java/design.xml">
+        <!-- Needs a configured package list, which this project does not use. -->
+        <exclude name="LoosePackageCoupling"/>
+        <!-- Re-added below with narrow exceptions. -->
+        <exclude name="ImmutableField"/>
+        <exclude name="TooManyFields"/>
+        <exclude name="UseObjectForClearerAPI"/>
+        <exclude name="UseUtilityClass"/>
+    </rule>
+
+    <!-- Hibernate sets entity fields by reflection, so they cannot be final. -->
+    <rule ref="category/java/design.xml/ImmutableField">
+        <properties>
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::ClassDeclaration[pmd-java:hasAnnotation('jakarta.persistence.Entity')]"/>
+        </properties>
+    </rule>
+
+    <!-- An entity mirrors its table, so its field count follows the schema. -->
+    <rule ref="category/java/design.xml/TooManyFields">
+        <properties>
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::ClassDeclaration[pmd-java:hasAnnotation('jakarta.persistence.Entity')]"/>
+        </properties>
+    </rule>
+
+    <!-- Entity factories take column values as parameters by design. -->
+    <rule ref="category/java/design.xml/UseObjectForClearerAPI">
+        <properties>
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::ClassDeclaration[pmd-java:hasAnnotation('jakarta.persistence.Entity')]"/>
+        </properties>
+    </rule>
+
+    <!-- Spring instantiates the @SpringBootApplication class, so it cannot be a utility class. -->
+    <rule ref="category/java/design.xml/UseUtilityClass">
+        <properties>
+            <property name="violationSuppressXPath"
+                      value="./ancestor-or-self::ClassDeclaration[pmd-java:hasAnnotation('org.springframework.boot.autoconfigure.SpringBootApplication')]"/>
+        </properties>
+    </rule>
+</ruleset>
